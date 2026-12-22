@@ -1,5 +1,7 @@
 # IT Systems & Security Lab
 
+[![Portfolio CI](https://github.com/pishacharuiz-cmd/it-systems-security-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/pishacharuiz-cmd/it-systems-security-lab/actions/workflows/ci.yml)
+
 Hands-on projects across **IT operations, data integrity, security controls, IT audit, risk automation, and AI governance**. This portfolio demonstrates how I investigate technical and business problems, validate records and configurations, test controls, automate repeatable checks, and document findings and remediation.
 
 **Practical workflow:** Understand the environment → Identify the issue or risk → Validate evidence → Test data, configuration, or controls → Recommend remediation → Validate results → Document.
@@ -22,8 +24,6 @@ A fictional, scenario-based assessment of SCF control IAC-06 (Multi-Factor Authe
 **Why it matters:** Demonstrates the GRC assessment lifecycle: **Scope → Threat/Risk Context → Control → Evidence → Gap → Remediation → Retest**. The organization and scenario are fictional; no real audit or production validation is claimed.
 
 ### 2. IT General Controls (ITGC) Audit Lab
-
-### 1. IT General Controls (ITGC) Audit Lab
 [View project](./ITGC-Audit-Lab/)
 
 A simulated ITGC review using evidence files, control-testing procedures, findings, risk assessment, and remediation recommendations.
@@ -105,7 +105,6 @@ The scripts use sample or local data and are learning examples, not a validated 
 - **[Linux Server Audit](./policies/linux-server-audit.md)** — sample baseline review focused on SSH and privileged-access settings.
 - **[Vendor Security Review](./policies/vendor-risk-assessment.md)** — simulated third-party risk review covering assurance, data protection, access, findings, and remediation.
 - **[Corporate Access Control Policy](./policies/Corporate_Access_Control%20Policy.md)** — sample policy language covering MFA, least privilege, access approvals, and periodic access reviews.
-- **[Business Data & Systems Integrity Lab](./business-data-systems-integrity-lab/)** — detailed SQL/Python workflow for reconciliation, findings, and evidence.
 - **[AI governance policy example](./policies/ai_governance/policy.rego)** — a separate Rego example for expressing selected governance conditions as policy.
 - **[Local AI Governance Assistant](./Local-AI-Governance-Assistant/)** — an active Ollama/Python prototype exploring local AI assistance, bounded project-file tools, and persistent project memory. The model-driven memory-recall workflow remains unresolved; development notes and safeguards are documented.
 

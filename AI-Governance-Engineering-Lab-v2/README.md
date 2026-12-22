@@ -35,10 +35,8 @@ AI-Governance-Engineering-Lab-v2/
 │   └── ai-vendor-assessment.md
 ├── mappings/
 │   └── framework-mapping.md
-├── evidence/
-│   └── sample-control-evidence.md
-└── .github/workflows/
-    └── opa-tests.yml
+└── evidence/
+    └── sample-control-evidence.md
 ```
 
 ## Controls Demonstrated
@@ -75,7 +73,7 @@ Run the policy tests locally with:
 opa test . -v --coverage
 ```
 
-A GitHub Actions workflow also runs the policy test suite when this lab changes.
+A root-level GitHub Actions workflow ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) also runs this policy test suite automatically when the lab changes.
 
 ## Framework Mapping
 

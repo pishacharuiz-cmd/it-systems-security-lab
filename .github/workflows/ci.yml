@@ -1,0 +1,66 @@
+name: Portfolio CI
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ci.yml"
+      - "AI-Governance-Engineering-Lab-v2/**"
+      - "Risk-As-Code/**"
+      - "AWS S3 Compliance-as-Code Auditor NIST SP 800-53  FedRAMP/**"
+  pull_request:
+    paths:
+      - ".github/workflows/ci.yml"
+      - "AI-Governance-Engineering-Lab-v2/**"
+      - "Risk-As-Code/**"
+      - "AWS S3 Compliance-as-Code Auditor NIST SP 800-53  FedRAMP/**"
+  workflow_dispatch:
+
+jobs:
+  opa-tests:
+    name: OPA Policy Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup OPA
+        uses: open-policy-agent/setup-opa@v2
+        with:
+          version: latest
+
+      - name: Test AI Governance policy (with coverage)
+        run: |
+          opa test \
+            AI-Governance-Engineering-Lab-v2/policy.rego \
+            AI-Governance-Engineering-Lab-v2/policy_test.rego \
+            -v --coverage
+
+      - name: Test Risk-as-Code policy
+        run: |
+          opa test \
+            Risk-As-Code/policy/risk_policy.rego \
+            Risk-As-Code/policy/risk_policy_test.rego \
+            -v
+
+  python-tests:
+    name: Python Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test Risk-as-Code evaluator
+        working-directory: Risk-As-Code
+        run: |
+          pip install -r requirements.txt
+          python -m unittest discover -s tests -v
+
+      - name: Test AWS S3 Compliance-as-Code Auditor
+        working-directory: "AWS S3 Compliance-as-Code Auditor NIST SP 800-53  FedRAMP"
+        run: |
+          python -m unittest discover -s test -v
